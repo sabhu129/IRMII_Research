@@ -1,1 +1,5 @@
-
+There are four different codes uploaded. Code 1 is the making_my_maps code, which is pretty self-explanatory. It is the code I used after 
+integrating the parcel and FAIR plan data together and visually quantified it with some maps. Code 2 is the matching_parcel_data code I used 
+to actually match the parcel and FAIR plan data together. The last two codes are unfinished. Code 3 is the residual_market_burden code that 
+I was still working on that was trying to more explicitly quantify the financial risk in the FAIR plan and Code 4 is the Loss Frequency Curve
+I was trying to create. Both still have some bugs in them and aren't perfect.
