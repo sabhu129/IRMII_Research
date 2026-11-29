@@ -5,4 +5,5 @@ To continue this research, I uploaded some basic foundational articles/readings 
 
 The code is a basic code that integrates the parcel data and the FAIR plan data together to quantify financial risk by ZIP code in California - it includes code for how to visualize this via different maps, graphs, etc. There is also a code for finding the FAIR plan's loss frequency curves, which will be further integrated into the risk pool analysis and compared with Texas and Florida's data (separate projects conducted by other IRMII students).
 
-All code is written in R and I only used R studio to work everything out.
+All code is written in R and I only used R studio to work everything out. If you have any further questions on how to use any of this, feel free
+to email me hsab@unc.edu.
