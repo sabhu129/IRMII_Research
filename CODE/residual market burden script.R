@@ -1,7 +1,3 @@
-# ============================================================
-# RESIDUAL MARKET BURDEN ANALYSIS
-# California ZIP-level analysis, 2021-2025
-# ============================================================
 options(tigris_use_cache = TRUE)
 options(tigris_class = "sf")
 
@@ -18,8 +14,6 @@ library(readxl)
 # PART 1: LOAD DATA
 # ============================================================
 
-# 1.1 Load exposure and policy data
-
 ca_exposure <- read_excel(
   "/Users/sabrinahu/Downloads/IRMII Research/Data/Exposure_Growth_by_ZIP_2021-2025.xlsx"
 )
@@ -28,9 +22,6 @@ ca_policy_counts <- read_excel(
   "/Users/sabrinahu/Downloads/IRMII Research/Data/Residential_Count_Growth_by_ZIP_2021-2025.xlsx"
 )
 
-
-# 1.2 Load parcel data
-
 ca_parcels <- open_dataset(
   "/Users/sabrinahu/Downloads/IRMII Research/Data/Parcel data/CA_parcels.parquet"
 )
@@ -38,7 +29,6 @@ ca_parcels <- open_dataset(
 # ============================================================
 # PART 2: ASSIGN PARCELS TO ZIP CODES USING CENTROIDS
 # ============================================================
-# 2.1 Download California ZCTA boundaries
 ca_zctas <- tigris::zctas(
   year = 2010,
   cb = TRUE,
@@ -47,8 +37,6 @@ ca_zctas <- tigris::zctas(
 
 print("Column names in ca_zctas:")
 print(names(ca_zctas))
-
-# 2.2 Filter to California using ZIP code ranges
 ca_zctas <- ca_zctas %>%
   filter(
     # California ZIP codes start with 9
@@ -57,7 +45,6 @@ ca_zctas <- ca_zctas %>%
     as.numeric(ZCTA5) >= 90000 & as.numeric(ZCTA5) <= 96199
   )
 
-# 2.3 Prepare parcel centroids
 parcel_coordinates <- ca_parcels %>%
   filter(
     statefp == "06",
@@ -83,7 +70,6 @@ parcel_coordinates <- parcel_coordinates %>%
     !is.na(centroidy)
   )
 
-# 2.4 Convert to spatial points
 parcel_sf <- st_as_sf(
   parcel_coordinates,
   coords = c("centroidx", "centroidy"),
@@ -91,13 +77,11 @@ parcel_sf <- st_as_sf(
   remove = FALSE
 )
 
-# 2.5 Transform ZCTA to same CRS
 ca_zctas <- st_transform(
   ca_zctas,
   crs = 4326
 )
 
-# 2.6 Perform spatial join to assign ZIP codes to parcels
 parcel_with_zip <- st_join(
   parcel_sf,
   ca_zctas %>%
@@ -106,7 +90,6 @@ parcel_with_zip <- st_join(
   left = TRUE
 )
 
-# 2.7 Rename the ZIP column for clarity
 parcel_with_zip <- parcel_with_zip %>%
   rename(
     zip_assigned = ZCTA5
@@ -367,10 +350,6 @@ ca_combined <- ca_combined %>%
   
   mutate(
     
-    # --------------------------------------------------------
-    # RESIDUAL EXPOSURE GROWTH
-    # --------------------------------------------------------
-    
     exposure_growth =
       Exposure2025_clean -
       Exposure2021_clean,
@@ -386,11 +365,7 @@ ca_combined <- ca_combined %>%
         NA_real_
       ),
     
-    
-    # --------------------------------------------------------
-    # RESIDUAL POLICY GROWTH
-    # --------------------------------------------------------
-    
+
     policy_growth =
       Policies2025_clean -
       Policies2021_clean,
@@ -406,20 +381,7 @@ ca_combined <- ca_combined %>%
         NA_real_
       ),
     
-    
-    # ========================================================
-    # 1. RESIDUAL POLICY BURDEN
-    # ========================================================
-    #
-    # Because you do NOT have total homeowners policies,
-    # this is NOT "market share."
-    #
-    # It measures residual policies relative to the
-    # underlying parcel base.
-    #
-    # Expressed as residual policies per 100 parcels.
-    # ========================================================
-    
+
     residual_policy_burden =
       ifelse(
         parcel_count > 0 &
@@ -433,19 +395,7 @@ ca_combined <- ca_combined %>%
     
     residual_policies_per_100_parcels =
       residual_policy_burden * 100,
-    
-    
-    # ========================================================
-    # 2. RESIDUAL EXPOSURE INTENSITY
-    # ========================================================
-    #
-    # Residual exposure relative to assessed property value.
-    #
-    # NOT a true insurance market share.
-    #
-    # It measures how large residual-market exposure is
-    # relative to the underlying property-value base.
-    # ========================================================
+
     
     residual_exposure_intensity_2021 =
       ifelse(
@@ -468,10 +418,6 @@ ca_combined <- ca_combined %>%
       ),
     
     
-    # ========================================================
-    # 3. RESIDUAL EXPOSURE PER $1 MILLION OF ASSESSED VALUE
-    # ========================================================
-    
     residual_exposure_per_million_2021 =
       residual_exposure_intensity_2021 *
       1000000,
@@ -480,14 +426,6 @@ ca_combined <- ca_combined %>%
       residual_exposure_intensity_2025 *
       1000000,
     
-    
-    # ========================================================
-    # 4. RESIDUAL EXPOSURE PER POLICY
-    # ========================================================
-    #
-    # This measures the average exposure associated with
-    # each residual-market policy.
-    # ========================================================
     
     exposure_per_policy_2021 =
       ifelse(
@@ -509,11 +447,6 @@ ca_combined <- ca_combined %>%
         NA_real_
       ),
     
-    
-    # ========================================================
-    # 5. CHANGE IN EXPOSURE INTENSITY
-    # ========================================================
-    
     exposure_intensity_change =
       residual_exposure_intensity_2025 -
       residual_exposure_intensity_2021,
@@ -530,12 +463,7 @@ ca_combined <- ca_combined %>%
         
         NA_real_
       ),
-    
-    
-    # ========================================================
-    # 6. CHANGE IN EXPOSURE PER POLICY
-    # ========================================================
-    
+
     exposure_per_policy_growth_pct =
       ifelse(
         exposure_per_policy_2021 > 0,
@@ -554,14 +482,6 @@ ca_combined <- ca_combined %>%
 # ============================================================
 # PART 9: CREATE STANDARDIZED BURDEN INDEX
 # ============================================================
-
-# The index combines:
-#
-# 1. Residual policy burden
-# 2. Residual exposure intensity
-# 3. Residual exposure growth
-#
-# Higher values = greater relative residual-market burden.
 
 ca_combined <- ca_combined %>%
   
