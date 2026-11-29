@@ -17,10 +17,10 @@
 #   annual_exposure.csv:
 #       year, policies_in_force
 #
-# IMPORTANT:
-#   This script requires actual claims data to estimate an
-#   empirical loss frequency curve. Synthetic data should
-#   only be used to test the code.
+# NOTE:
+#   This is unfinished so please do not run this without 
+#   finding the actual data needed for this. Treate this 
+#   like a future framework.
 # ============================================================
 
 library(tidyverse)
