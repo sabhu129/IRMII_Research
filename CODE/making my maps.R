@@ -9,17 +9,18 @@ library(tigris)
 library(ggplot2)
 library(scales)
 library(readxl)
+library(here)
 
 # ============================================
 # PART 1: LOAD AND PROCESS DATA
 # ============================================
 
 # 1.1 Load exposure and policy data
-ca_exposure <- read_excel("/Users/sabrinahu/Downloads/IRMII Research/Data/Exposure_Growth_by_ZIP_2021-2025.xlsx")
-ca_policy_counts <- read_excel("/Users/sabrinahu/Downloads/IRMII Research/Data/Residential_Count_Growth_by_ZIP_2021-2025.xlsx")
+ca_exposure <- read_excel(here("DATA", "Exposure_Growth_by_ZIP_2021-2025.xlsx")
+ca_policy_counts <- read_excel(here("DATA", "Residential_Count_Growth_by_ZIP_2021-2025.xlsx")
 
 # 1.2 Load parcel data
-ca_parcels <- open_dataset("/Users/sabrinahu/Downloads/IRMII Research/Data/Parcel data/CA_parcels.parquet")
+ca_parcels <- open_dataset(here("DATA", "CA_parcels.parquet")
 
 # 1.3 Calculate ZIP centroids (raw)
 zip_centroids <- ca_parcels %>%
