@@ -16,9 +16,7 @@ These materials provide publicly available information about the California FAIR
 4. Record the report title, reporting date, download date, and source URL.
 5. Check whether the information is distributed as a PDF or spreadsheet.
 
-Some FAIR Plan materials are published as PDFs rather than directly downloadable spreadsheets. PDF tables may need to be extracted and converted into CSV or Excel format before they can be used in R.
-
-The project includes code developed for converting PDF-based information into a tabular format. Researchers should check the extracted data against the original PDF to ensure that rows, columns, labels, and numerical values were captured correctly.
+Some FAIR Plan materials are published as PDFs rather than directly downloadable spreadsheets. PDF tables may need to be extracted and converted into CSV or Excel format before they can be used in R. The project includes code developed for converting PDF-based information into a tabular format. Researchers should check the extracted data against the original PDF to ensure that rows, columns, labels, and numerical values were captured correctly.
 
 ## Data Used in This Project
 
@@ -55,5 +53,3 @@ For each downloaded release, record:
 | Original format | PDF, XLSX, CSV, etc. |
 | Processing | Any extraction, cleaning, or conversion steps |
 | Notes | Definitions, revisions, or known limitations |
-
-Researchers should consult the FAIR Plan website for current releases and cite the specific report actually used in their analysis.
