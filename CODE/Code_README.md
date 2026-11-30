@@ -4,9 +4,7 @@
 
 This folder contains the R scripts developed for the California FAIR Plan residual-market research project. The code combines parcel-level property information with ZIP-code-level insurance data to examine the geographic distribution of FAIR Plan policies and exposure across California. It also includes geographic visualizations and an exploratory framework for future loss-frequency analysis.
 
-All scripts were developed in R using RStudio.
-
-The scripts are retained in their current form to document the development of the research. Some represent earlier analytical approaches, while others are intended as foundations for future extensions.
+All scripts were developed in R using RStudio. The scripts are retained in their current form to document the development of the research - meaning some are unfinished and still need to be worked on (ie the loss frequency curve and residual market burden scripts).
 
 ## Scripts
 
@@ -151,19 +149,7 @@ For researchers interested in reproducing or extending the main analysis, the su
 3. **Geographic visualization:** Generate maps and figures to communicate the geographic patterns.
 4. **Loss-frequency framework:** Use this as a starting point for future work once suitable historical claims and exposure data have been obtained.
 
-The scripts are not necessarily fully automated as a single pipeline. Researchers should inspect the data inputs and object dependencies within each script before running it independently.
-
-## Outputs
-
-Depending on the script and the researcher's working environment, outputs may include:
-
-- ZIP-code-level analytical datasets.
-- Summary statistics and descriptive measures.
-- Geographic maps.
-- Loss-frequency tables and visualizations.
-- Saved R objects and CSV files.
-
-Researchers should document the location and format of any new outputs they generate.
+The scripts are not necessarily fully automated as a single pipeline. You should inspect the data inputs and object dependencies within each script before running it independently.
 
 ## Future Development
 
@@ -175,15 +161,3 @@ Potential improvements and extensions to the code include:
 - Comparing California with other state residual insurance markets, particularly Florida and Texas.
 - Developing a more comprehensive framework for evaluating how a national residual-market risk pool could distribute financial risk and affect homeowners insurance premiums.
 
-## Reproducibility Notes
-
-When extending the scripts, researchers should document:
-
-- The datasets and reporting periods used.
-- Any changes to geographic matching methods.
-- Data cleaning and exclusion decisions.
-- The definitions of calculated measures.
-- R package versions and software requirements.
-- Any changes to assumptions or analytical methods.
-
-The scripts are provided as a research foundation. They may require adjustments to accommodate updated datasets, different computing environments, or future research questions.
