@@ -1,9 +1,32 @@
-# IRMII_Research
-Undergraduate research project on quantifying the financial risk of the California FAIR plan for future risk pool analysis.
+# IRMII Research Project: Quantifying Financial Risk from California FAIR Plan for Risk Pool Analysis
 
-To continue this research, I uploaded some basic foundational articles/readings into the READINGS folder that underlined the logic behind risk pooling and policy design. I also uploaded all of the data sources I used for this project in the DATA folder, some of which is also publicly available online (link included). Some of the data (the parquet files), were too big to upload onto this Github but I included instructions for how to access them if you need them.
+# Project Overview
 
-The code is a basic code that integrates the parcel data and the FAIR plan data together to quantify financial risk by ZIP code in California - it includes code for how to visualize this via different maps, graphs, etc. There is also a code for finding the FAIR plan's loss frequency curves, which will be further integrated into the risk pool analysis and compared with Texas and Florida's data (separate projects conducted by other IRMII students).
+This repository contains research code, data documentation, and supporting readings for an undergraduate research project examining the financial risk and geographic concentration of California's residual homeowners insurance market, with a specific focus on the California FAIR Plan. It explores how its exposure and policy distribution vary across ZIP-code-level geographic areas. The broader research goal is to understand how a national risk pool for state residual insurance markets might distribute financial risk and potentially affect homeowners insurance premiums.
 
-All code is written in R and I only used R studio to work everything out. If you have any further questions on how to use any of this, feel free
-to email me hsab@unc.edu.
+The current analysis establishes a foundation for that broader question by combining California FAIR Plan data, residential policy and exposure data, and parcel-level property assessment information. The analysis is intended to help investigate:
+
+- How are California FAIR Plan policies and insured exposure distributed geographically?
+- Which ZIP-code-level areas have relatively high concentrations of FAIR Plan policies or exposure?
+- How do FAIR Plan exposure and policy counts compare with parcel-level assessed property values?
+- What additional historical loss data would be needed to estimate loss frequency, severity, and return periods?
+- How could these findings inform future research on pooling residual-market risk across states?
+
+The main geographic focus is California. The ZIP-code-level exposure and residential policy datasets cover 2021–2025. Parcel data are used to construct geographic property-value measures that can be compared with the insurance data. The analysis uses ZIP-code-like geographic areas and Census ZIP Code Tabulation Areas (ZCTAs) for spatial matching and mapping. ZCTAs are Census approximations of USPS ZIP codes; they are not identical to postal ZIP-code boundaries. This is an important limitation when interpreting geographic matches.
+
+The `READINGS/` folder contains research articles and background materials on residual insurance markets, risk pooling, insurance design, and related policy questions. See the folder for the supporting literature used to develop the project's research framework. The `DATA/` folder contains the datasets used in the analysis and instructions for obtaining larger or externally maintained data. All analysis is written in R and was developed using RStudio. The scripts are retained in their current form and are intended to document the development of the project. Some scripts represent earlier approaches or remain unfinished.
+
+# Future Research Directions
+
+Potential extensions include:
+
+- Obtaining historical California FAIR Plan claims and loss data.
+- Building a defensible loss-frequency and loss-severity analysis using consistent historical exposure denominators.
+- Incorporating wildfire burn perimeters and other hazard information where appropriate.
+- Comparing California results with residual insurance markets in states such as Florida and Texas.
+- Investigating how a national risk pool could allocate losses, capital requirements, and reinsurance costs across states.
+- Evaluating how alternative risk-pooling structures could affect residual-market assessments and homeowners premiums.
+
+These codes are provided as a research foundation and may require adjustment as data sources are updated or additional data become available.
+
+For questions about the original project, feel free to contact me (hsab@unc.edu) for more.
