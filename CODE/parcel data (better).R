@@ -6,18 +6,18 @@ library(dplyr)
 library(readxl)
 library(tidyr)
 library(ggplot2)
+library(here)
 
 # ============================================
 # SECTION 2: LOAD DATA
 # ============================================
 
 # 2.1 Load exposure and policy data
-ca_exposure <- read_excel("/Users/sabrinahu/Downloads/IRMII Research/Data/Exposure_Growth_by_ZIP_2021-2025.xlsx")
-ca_policy_counts <- read_excel("/Users/sabrinahu/Downloads/IRMII Research/Data/Residential_Count_Growth_by_ZIP_2021-2025.xlsx")
+ca_exposure <- read_excel(here("DATA", "Exposure_Growth_by_ZIP_2021-2025.xlsx")
+ca_policy_counts <- read_excel(here("DATA", "Residential_Count_Growth_by_ZIP_2021-2025.xlsx")
 
 # 2.2 Load and aggregate parcel data
-ca_parcels <- open_dataset("/Users/sabrinahu/Downloads/IRMII Research/Data/Parcel data/CA_parcels.parquet")
-
+ca_parcels <- open_dataset(here("DATA", "CA_parcels.parquet")
 ca_parcel_value_by_zip <- ca_parcels %>%
   filter(statefp == "06") %>%
   group_by(parcelzip) %>%
