@@ -24,7 +24,7 @@ The original dataset repository is:
 
 https://github.com/land-record/parcel-standard
 
-**Recommendation:** Download or obtain only the California parcel dataset rather than the full nationwide collection. The full dataset may require substantial storage and processing time.
+I would recommend you only download or obtain only the California parcel dataset rather than the full nationwide collection. The full dataset may require substantial storage and processing time. You can again, email me hsab@unc.edu if you need the separate California parquet data (I also have Texas and Florida if needed).
 
 ## File Format
 
@@ -78,17 +78,3 @@ They should not be interpreted as:
 - The total value of properties eligible for FAIR Plan coverage.
 
 As a result, ratios comparing FAIR Plan exposure with parcel assessed value are descriptive intensity measures, not direct measures of FAIR Plan market share.
-
-## Reproducibility Notes
-
-Researchers using this dataset should document:
-
-1. The version or download date of the parcel dataset.
-2. The source and access method.
-3. The exact California file used.
-4. The parcel fields included in the analysis.
-5. The geographic boundary dataset and vintage used for matching.
-6. The number and percentage of parcels successfully matched.
-7. Any records excluded because of missing coordinates, missing assessed values, or geographic mismatches.
-
-The original parcel dataset is not redistributed in this repository because of its size. Researchers must obtain their own copy before running scripts that depend on it.
