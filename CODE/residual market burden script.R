@@ -9,21 +9,21 @@ library(tigris)
 library(ggplot2)
 library(scales)
 library(readxl)
+library(here)
 
 # ============================================================
 # PART 1: LOAD DATA
 # ============================================================
 
 ca_exposure <- read_excel(
-  "/Users/sabrinahu/Downloads/IRMII Research/Data/Exposure_Growth_by_ZIP_2021-2025.xlsx"
-)
+  "here("DATA", "Exposure_Growth_by_ZIP_2021-2025.xlsx")
 
 ca_policy_counts <- read_excel(
-  "/Users/sabrinahu/Downloads/IRMII Research/Data/Residential_Count_Growth_by_ZIP_2021-2025.xlsx"
+  "here("DATA", "Residential_Count_Growth_by_ZIP_2021-2025.xlsx")
 )
 
 ca_parcels <- open_dataset(
-  "/Users/sabrinahu/Downloads/IRMII Research/Data/Parcel data/CA_parcels.parquet"
+ "here("DATA", "CA_parcels.parquet")
 )
 
 # ============================================================
